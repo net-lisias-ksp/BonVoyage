@@ -556,12 +556,14 @@ namespace BonVoyage
         {
             if (vessel == null)
                 return;
-            if (vessel.isActiveVessel)
-            {
-                if (active)
-                    ScreenMessages.PostScreenMessage(Localizer.Format("#LOC_BV_AutopilotActive"), 14f).color = CommonWindowProperties.Message_Colour_Confirm_Restrictions;
-                return;
-            }
+			if (active && vessel.isActiveVessel)
+			{
+				string msg = Localizer.Format("#LOC_BV_AutopilotActive");
+				ScreenMessage postMessage = ScreenMessages.PostScreenMessage(msg, 14f);
+				if (null != postMessage)
+					postMessage.color = CommonWindowProperties.Message_Colour_Confirm_Restrictions;
+				return;
+			}
             if (!active || vessel.loaded)
                 return;
 
