@@ -63,6 +63,9 @@ namespace BonVoyage.MovementControllers
 			this.engineTestResult.maxThrustSum = testResultStockEngines.maxThrustSum + testResultBGRotors.maxThrustSum;
 			this.engineTestResult.powerRequired = /*testResultStockEngines.powerRequired +*/ testResultBGRotors.powerRequired; // NOTE: Fuel Engines **DO NOT** require EC!!
 			this.engineTestResult.maxThrustSum *= (Convert.ToDouble(throttle) / 100);
+
+			//FIXME: find a way to initialize this here, and not on the ShipController!
+			//this.averageSpeed = ????;
 		}
 
 		public override bool MoveSafely(double latitude, double longitude)

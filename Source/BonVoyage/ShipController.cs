@@ -279,6 +279,9 @@ namespace BonVoyage
 					dragCap = maxSpeedBase/speed0;
 					if (maxSpeedBase > speed0) // We are over max allowed speed, then we need to decrease max available thrust
 						dragCap = (speed0 / maxSpeedBase);
+
+					// Leaked abstraction! The EngineController should, ideally, be the one doing this!
+					this.moveController.averageSpeed = maxSpeedBase;
 				}
 
 				// Throttle
@@ -295,6 +298,7 @@ namespace BonVoyage
 				}
 
 				this.moveController.Check(throttleCap*dragCap); // FIXME: We already did a full Check above. Would be nice to reuse that calculationts, uh?
+                this.moveController.averageSpeed *= dragCap;    // Yeah, that leaking abstraction thingy again!
 				this.fuelEnergy.Check(throttleCap);
 			}
 
