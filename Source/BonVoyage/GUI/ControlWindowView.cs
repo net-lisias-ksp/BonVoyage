@@ -53,15 +53,24 @@ namespace BonVoyage
             model.AddLockControlToTextField(latField);
             DialogGUITextInput lonField = new DialogGUITextInput("", false, 20, (string s) => { model.Longitude = s; return s; }, model.GetLongitude, TMPro.TMP_InputField.ContentType.DecimalNumber, CommonWindowProperties.buttonHeight);
             model.AddLockControlToTextField(lonField);
-            AddChild(new DialogGUILabel(Localizer.Format("#LOC_BV_Control_SetTarget") + ":"));
-            AddChild(new DialogGUIHorizontalLayout(TextAnchor.MiddleLeft,
-                new DialogGUILabel(Localizer.Format("#LOC_BV_Control_Lat") + ":"),
-                latField,
-                new DialogGUISpace(2f),
-                new DialogGUILabel(Localizer.Format("#LOC_BV_Control_Lon") + ":"),
-                lonField,
-                new DialogGUIButton(Localizer.Format("#LOC_BV_Control_Set"), model.SetButtonClicked, model.EnableButtons, 40f, CommonWindowProperties.buttonHeight - 4, false)
-            ));
+			AddChild(new DialogGUIHorizontalLayout(TextAnchor.MiddleLeft,
+					new DialogGUILabel(Localizer.Format("#LOC_BV_Control_Lat") + ":", -1f, CommonWindowProperties.buttonHeight - 4),
+					new DialogGUISpace(2f),
+					new DialogGUILabel(Localizer.Format("#LOC_BV_Control_Lon") + ":", -1f, CommonWindowProperties.buttonHeight - 4)
+				));
+			AddChild(new DialogGUIHorizontalLayout(TextAnchor.MiddleLeft,
+					latField,
+					new DialogGUISpace(2f),
+					lonField
+				));
+			AddChild(new DialogGUIHorizontalLayout(
+					new DialogGUIFlexibleSpace(),
+					new DialogGUIButton(Localizer.Format("#LOC_BV_Control_SetTarget"), model.SetButtonClicked, model.EnableButtons, -1f, CommonWindowProperties.buttonHeight - 4, false),
+					new DialogGUIFlexibleSpace()
+				));
+			AddChild(
+					new DialogGUISpace(2f)
+				);
             AddChild(new DialogGUIHorizontalLayout(
                  new DialogGUIButton(Localizer.Format("#LOC_BV_Control_PickOnMap"), model.PickOnMapButtonClicked, model.EnableButtons, 90f, CommonWindowProperties.buttonHeight - 4, false),
                  new DialogGUIButton(Localizer.Format("#LOC_BV_Control_CurrenTarget"), model.CurrentTargetButtonClicked, model.EnableButtons, 104f, CommonWindowProperties.buttonHeight - 4, false)
