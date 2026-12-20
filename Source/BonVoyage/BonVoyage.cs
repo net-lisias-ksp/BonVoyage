@@ -642,7 +642,13 @@ namespace BonVoyage
                     ControlModel = new ControlWindowModel();
 
                 if (HighLogic.LoadedSceneIsFlight)
-                    ControlModel.SetController(GetControllerOfVessel(FlightGlobals.ActiveVessel));
+                { 
+                    this.ControlModel.SetController(GetControllerOfVessel(FlightGlobals.ActiveVessel));
+					// FIXME: There must be a cleanest way to do that!
+					Guid vesselId = FlightGlobals.ActiveVessel.id;
+					if (this.BVControllers.TryGetValue(vesselId, out BVController bvc))
+						bvc.Refresh(this.ControlModel);
+                }
                 else
                     ControlModel.SetController(null);
                 ControlView = new ControlWindowView(ControlModel, ToggleControlWindow);

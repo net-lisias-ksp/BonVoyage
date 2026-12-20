@@ -672,6 +672,13 @@ namespace BonVoyage
             return 80;
         }
 
+		internal void Refresh(ControlWindowModel controlModel)
+		{
+			// There must be a clever way, other than converting it to string just to be converted back.
+			controlModel.Latitude = this.targetLongitude.ToString();
+			controlModel.Longitude = this.targetLongitude.ToString();
+		}
+
 		private void calcCurrentSituation()
 		{
 			Vector3d toMainStar = this.vessel.mainBody.position - FlightGlobals.Bodies[mainStarIndex].position;
