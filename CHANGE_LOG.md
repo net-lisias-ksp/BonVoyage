@@ -1,5 +1,22 @@
 # Bon Voyage :: CHANGE LOG
 
+* 2026-1221: 1.5.1.4 (LisiasT) for KSP >= 1.8
+	+ Long due release with new QoL and bug fixes.
+		- Using the local Calendar (day lenght *et all*) to calculate `ETA`
+			- Like using 6 hours/day on Kerbin
+		- Better Lat/Long input boxes
+			- And now the current destination is fed back into them!
+		- a `Resume` button to resume the current Path, and a `Deactivate` button to cancel it.
+	+ Long due (many) bug fixes.
+	+ Thanks to [@Stormbird](https://forum.kerbalspaceprogram.com/profile/216910-stormbird/), [@fluffyseavixen](https://forum.kerbalspaceprogram.com/profile/222157-fluffyseavixen/), [@richardemaine](https://forum.kerbalspaceprogram.com/profile/237026-richardemaine/), [@ItchyBrother](https://forum.kerbalspaceprogram.com/profile/1572-itchybrother/) (and others that I lost tracking!) for the reports and suggestions!
+	+ Closes Issues
+		- [#51](https://github.com/net-lisias-ksp/BonVoyage/issues/51) KSP Bon Voyage – Naval Navigation Not Moving.
+		- [#44](https://github.com/net-lisias-ksp/BonVoyage/issues/44) Hiting `GO` (Contron Panel) on an ongoing Journey resets the craft to the initial state!.
+		- [#43](https://github.com/net-lisias-ksp/BonVoyage/issues/43) Bug on System Check.
+		- [#40](https://github.com/net-lisias-ksp/BonVoyage/issues/40) BV is using Earth Days instead of Kerbin Days on ETA!.
+		- [#31](https://github.com/net-lisias-ksp/BonVoyage/issues/31) Rework a bit the lat/long text boxes.
+		- [#23](https://github.com/net-lisias-ksp/BonVoyage/issues/23) Running out of juice is not deactivating Warp, and so the user is not being notified.
+		- [#5](https://github.com/net-lisias-ksp/BonVoyage/issues/5) Check how to prevent the craft from being kicked into the skies.
 * 2026-0426: 1.5.1.3 (LisiasT) for KSP >= 1.8
 	+ Closes Issues
 		- [#38](https://github.com/net-lisias-ksp/BonVoyage/issues/38) BonVoyage gets in the way if the Kerbal dies while under its control.
