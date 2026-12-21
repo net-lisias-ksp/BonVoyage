@@ -135,18 +135,28 @@ namespace BonVoyage
 			{
 				double eta = this.EstimatedTimeOfArrival();
 				if (double.IsNaN(eta) || double.IsInfinity(eta)) return "---";
-				TimeSpan ts = TimeSpan.FromSeconds(eta);
-				return ts.ToString(@"d\.hh\:mm\:ss");
+				return KSPUtil.dateTimeFormatter.PrintTimeCompact(eta, explicitPositive: false);;
 			}
 		}
 		internal string EstimatedTimeOfArrivalAsLongText
 		{
 			get
 			{
-				double eta = this.EstimatedTimeOfArrival();
-				if (double.IsNaN(eta) || double.IsInfinity(eta)) return "---";
-				TimeSpan ts = TimeSpan.FromSeconds(eta);
-				return Localizer.Format("#LOC_BV_Control_ETA_Tooltip", ts.Days, ts.Hours, ts.Minutes, ts.Seconds);
+				double feta = this.EstimatedTimeOfArrival();
+				if (double.IsNaN(feta) || double.IsInfinity(feta)) return "---";
+				int eta = (int)Math.Min(feta, int.MaxValue);
+
+				// Ask the formatter for the current world Calendar model.
+				int secPerMin  = KSPUtil.dateTimeFormatter?.Minute ?? 60;
+				int secPerHour = KSPUtil.dateTimeFormatter?.Hour ?? 3600;
+				int secPerDay  = KSPUtil.dateTimeFormatter?.Day ?? (GameSettings.KERBIN_TIME ? 21600 : 86400);
+
+				// There must be an easier way to do this, no?
+				int days    = Math.DivRem(eta, secPerDay, out eta);
+				int hours   = Math.DivRem(eta, secPerHour, out eta);
+				int minutes = (int)(eta / secPerMin);
+				int seconds = (int)(eta % secPerMin);
+				return (int.MaxValue==eta ? ">" : "") + Localizer.Format("#LOC_BV_Control_ETA_Tooltip", days, hours, minutes, seconds);
 			}
 		}
 
